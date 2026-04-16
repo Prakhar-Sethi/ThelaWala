@@ -2,13 +2,13 @@
 
 **Every vendor deserves to be found.**
 
-ThelaWala gives India's street food vendors their first digital identity — a live public page with their menu, location, and WhatsApp number. Free forever. No commission. No app download needed.
+ThelaWala gives India's street food vendors their first digital identity: a live public page with their menu, location, and WhatsApp number. Free forever. No commission. No app download needed.
 
 ---
 
 ## What it is
 
-India has over 10 million street food vendors. Most have zero online presence — no website, no listing, nothing. Customers walk past not knowing what's being served, and vendors lose business to restaurants just because they're not discoverable.
+India has over 10 million street food vendors. Most have zero online presence, no website, no listing, nothing. Customers walk past not knowing what's being served, and vendors lose business to restaurants just because they're not discoverable.
 
 ThelaWala fixes that. A vendor signs up in 2 minutes, fills in their stall details, and gets a shareable page that shows up on Google, lets customers find them on a map, and connects them directly on WhatsApp. No middleman. No commission cut.
 
@@ -26,7 +26,7 @@ ThelaWala fixes that. A vendor signs up in 2 minutes, fills in their stall detai
 **For customers**
 - Browse vendors by area and food type
 - See live open/closed status
-- Get the vendor's WhatsApp number directly — no app, no delivery fee
+- Get the vendor's WhatsApp number directly, no app, no delivery fee
 - Leave reviews on stall pages
 
 ---
@@ -65,7 +65,7 @@ src/
 │       ├── schema.ts       # Drizzle schema
 │       └── client.ts       # DB connection
 ├── lib/
-│   ├── auth/               # Better Auth client + server config
+│   ├── auth/               # Better Auth client and server config
 │   └── useVendorProfile.ts # Vendor profile hook
 ├── layouts/                # Header, footer, root layout
 └── components/ui/          # shadcn/ui components
@@ -75,13 +75,13 @@ src/
 
 ## Database Schema
 
-Five tables:
+Eight tables:
 
-- **user** / **session** / **account** / **verification** — managed by Better Auth
-- **vendor** — stall profile (name, location, menu, WhatsApp, open status, etc.)
-- **vendor_analytics** — daily page views and WhatsApp tap counts per vendor
-- **vendor_order** — WhatsApp inquiry log
-- **vendor_review** — customer ratings and comments
+- **user** / **session** / **account** / **verification** - managed by Better Auth
+- **vendor** - stall profile (name, location, menu, WhatsApp, open status, etc.)
+- **vendor_analytics** - daily page views and WhatsApp tap counts per vendor
+- **vendor_order** - WhatsApp inquiry log
+- **vendor_review** - customer ratings and comments
 
 ---
 
@@ -111,21 +111,14 @@ npm run dev
 ### Environment Variables
 
 ```env
-# Server
 NODE_ENV=development
 PORT=5173
-
-# Database
-DB_HOST=localhost
-DB_PORT=3306
-DB_USER=your_user
-DB_PASS=your_password
-DB_NAME=thelawala
-
-# Auth
-BETTER_AUTH_SECRET=your_secret
+VITE_APP_NAME=ThelaWala
 VITE_PUBLIC_URL=http://localhost:5173
+VITE_API_URL=http://localhost:5173/api
 ```
+
+Database credentials and `BETTER_AUTH_SECRET` are loaded from `/alloc/config.json` at runtime (Nomad alloc config). See `src/server/db/config.ts` and `src/lib/auth/auth.ts` for details.
 
 ---
 
