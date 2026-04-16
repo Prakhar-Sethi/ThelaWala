@@ -1,0 +1,238 @@
+/* ── Fonts: Poppins (headings) + Inter (body) ── */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* ── Kraft Paper Palette ── */
+    --background: 36 45% 92%;          /* aged kraft paper #EDE0CC */
+    --foreground: 20 30% 12%;          /* deep charcoal ink #231A10 */
+    --card: 38 50% 89%;                /* slightly darker paper #E8D8BE */
+    --card-foreground: 20 30% 12%;
+    --popover: 36 45% 92%;
+    --popover-foreground: 20 30% 12%;
+    --primary: 22 100% 45%;            /* deep saffron #E65000 */
+    --primary-foreground: 38 80% 96%;
+    --secondary: 44 90% 52%;           /* turmeric yellow #F0B020 */
+    --secondary-foreground: 20 30% 12%;
+    --muted: 35 35% 82%;               /* faded paper #D8C8A8 */
+    --muted-foreground: 25 25% 40%;    /* aged ink #7A6040 */
+    --accent: 44 90% 52%;
+    --accent-foreground: 20 30% 12%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 30 40% 68%;              /* worn paper edge #C8A878 */
+    --input: 30 40% 68%;
+    --ring: 22 100% 45%;
+
+    /* Extended */
+    --chart-1: 22 100% 70%;
+    --chart-2: 22 100% 55%;
+    --chart-3: 22 100% 45%;
+    --chart-4: 22 100% 30%;
+    --chart-5: 20 30% 12%;
+
+    /* Sidebar */
+    --sidebar: 35 35% 82%;
+    --sidebar-foreground: 20 30% 12%;
+    --sidebar-primary: 22 100% 45%;
+    --sidebar-primary-foreground: 38 80% 96%;
+    --sidebar-accent: 44 90% 52%;
+    --sidebar-accent-foreground: 20 30% 12%;
+    --sidebar-border: 30 40% 68%;
+    --sidebar-ring: 22 100% 45%;
+
+    /* Typography */
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-heading: "Poppins", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-hand: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+    --font-serif: ui-serif, Georgia, "Times New Roman", serif;
+    --font-mono: ui-monospace, "Cascadia Code", "Courier New", monospace;
+
+    /* Border Radius - slightly less round for stamp feel */
+    --radius: 0.35rem;
+
+    /* Shadows - warmer tones */
+    --shadow-2xs: 0 1px 3px 0px hsl(25 60% 20% / 0.08);
+    --shadow-xs:  0 1px 3px 0px hsl(25 60% 20% / 0.10);
+    --shadow-sm:  0 2px 4px 0px hsl(25 60% 20% / 0.12), 0 1px 2px -1px hsl(25 60% 20% / 0.10);
+    --shadow:     0 2px 6px 0px hsl(25 60% 20% / 0.14), 0 1px 3px -1px hsl(25 60% 20% / 0.12);
+    --shadow-md:  0 4px 8px 0px hsl(25 60% 20% / 0.14), 0 2px 4px -1px hsl(25 60% 20% / 0.12);
+    --shadow-lg:  0 6px 14px 0px hsl(25 60% 20% / 0.16), 0 4px 6px -1px hsl(25 60% 20% / 0.12);
+    --shadow-xl:  0 10px 24px 0px hsl(25 60% 20% / 0.18), 0 8px 10px -1px hsl(25 60% 20% / 0.14);
+    --shadow-2xl: 0 20px 40px 0px hsl(25 60% 20% / 0.22);
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-sans);
+    /* Subtle grain texture via SVG data URI */
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)' opacity='0.045'/%3E%3C/svg%3E");
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading) !important;
+  }
+}
+
+/* ── Custom Utilities ── */
+@layer utilities {
+
+  /* Grain overlay for sections */
+  .grain {
+    position: relative;
+  }
+  .grain::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='200' height='200' filter='url(%23n)' opacity='0.055'/%3E%3C/svg%3E");
+    z-index: 1;
+  }
+  .grain > * {
+    position: relative;
+    z-index: 2;
+  }
+
+  /* Stamp button — rectangular with rough ink feel */
+  .btn-stamp {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-family: var(--font-heading);
+    font-weight: 700;
+    letter-spacing: 0.03em;
+    border-radius: 4px;
+    border: 2.5px solid currentColor;
+    box-shadow: 3px 3px 0 currentColor;
+    transition: box-shadow 0.12s ease, transform 0.12s ease;
+    cursor: pointer;
+  }
+  .btn-stamp:hover {
+    box-shadow: 1px 1px 0 currentColor;
+    transform: translate(2px, 2px);
+  }
+  .btn-stamp:active {
+    box-shadow: 0 0 0 currentColor;
+    transform: translate(3px, 3px);
+  }
+
+  /* Stamp button primary (saffron) */
+  .btn-stamp-primary {
+    background: hsl(22 100% 45%);
+    color: hsl(38 80% 96%);
+    border-color: hsl(20 30% 12%);
+    box-shadow: 3px 3px 0 hsl(20 30% 12%);
+  }
+  .btn-stamp-primary:hover {
+    box-shadow: 1px 1px 0 hsl(20 30% 12%);
+  }
+  .btn-stamp-primary:active {
+    box-shadow: 0 0 0 hsl(20 30% 12%);
+  }
+
+  /* Stamp button dark */
+  .btn-stamp-dark {
+    background: hsl(20 30% 12%);
+    color: hsl(38 80% 96%);
+    border-color: hsl(20 30% 12%);
+    box-shadow: 3px 3px 0 hsl(22 100% 45%);
+  }
+  .btn-stamp-dark:hover {
+    box-shadow: 1px 1px 0 hsl(22 100% 45%);
+  }
+  .btn-stamp-dark:active {
+    box-shadow: 0 0 0 hsl(22 100% 45%);
+  }
+
+  /* Card with hand-stamped border */
+  .card-stamped {
+    border: 2px solid hsl(22 100% 45%);
+    border-radius: 6px;
+    box-shadow: 4px 4px 0 hsl(20 30% 12% / 0.18);
+    background: hsl(38 50% 89%);
+  }
+
+  /* Torn paper bottom edge */
+  .torn-bottom {
+    position: relative;
+  }
+  .torn-bottom::after {
+    content: '';
+    position: absolute;
+    bottom: -8px;
+    left: 0;
+    right: 0;
+    height: 10px;
+    background: inherit;
+    clip-path: polygon(
+      0% 0%, 3% 100%, 6% 20%, 9% 90%, 12% 10%, 15% 80%, 18% 30%, 21% 95%,
+      24% 15%, 27% 85%, 30% 25%, 33% 75%, 36% 5%, 39% 90%, 42% 20%, 45% 70%,
+      48% 10%, 51% 85%, 54% 30%, 57% 95%, 60% 15%, 63% 80%, 66% 25%, 69% 70%,
+      72% 5%, 75% 90%, 78% 20%, 81% 75%, 84% 10%, 87% 85%, 90% 30%, 93% 95%,
+      96% 15%, 100% 60%, 100% 0%
+    );
+  }
+
+  /* Awning diagonal stripes */
+  .awning-stripes {
+    background-image: repeating-linear-gradient(
+      -45deg,
+      hsl(22 100% 45% / 0.12) 0px,
+      hsl(22 100% 45% / 0.12) 18px,
+      hsl(38 80% 88% / 0.0) 18px,
+      hsl(38 80% 88% / 0.0) 36px
+    );
+  }
+
+  /* Hand-painted hoarding text — now just a style hook, no special font */
+  .hoarding-text {
+    letter-spacing: 0.02em;
+  }
+
+  /* Section divider hand-drawn line */
+  .divider-hand {
+    border: none;
+    height: 3px;
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='6'%3E%3Cpath d='M0 3 Q20 1 40 4 Q60 7 80 2 Q100 -1 120 4 Q140 7 160 2 Q180 -1 200 4 Q220 7 240 2 Q260 -1 280 4 Q300 7 320 2 Q340 -1 360 4 Q380 7 400 3' stroke='%23C87020' stroke-width='2.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E") repeat-x center;
+    background-size: 400px 6px;
+    opacity: 0.6;
+    margin: 0;
+  }
+
+  /* Animate ticker */
+  @keyframes ticker {
+    0%   { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .ticker-scroll {
+    animation: ticker 32s linear infinite;
+  }
+
+  /* Fade in */
+  .animate-in {
+    animation-duration: 0.2s;
+    animation-fill-mode: both;
+  }
+  .fade-in {
+    animation-name: fadeIn;
+  }
+  @keyframes fadeIn {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+}
